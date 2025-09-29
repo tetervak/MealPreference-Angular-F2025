@@ -1,0 +1,21 @@
+<h2>Output Page</h2>
+<p>
+  User Name: {{userPreference.userName}}
+</p>
+<p>
+  Meal Choice: {{userPreference.mealChoice}}
+</p>
+<p>
+  Portion Size:
+  @switch (userPreference.portionSize){
+    @case (PortionSize.SMALL){ Small }
+    @case (PortionSize.MEDIUM){ Medium }
+    @case (PortionSize.LARGE){ Large }
+  }
+</p>
+<p>
+  Not Spicy: {{userPreference.notSpicy ? 'Yes': 'No'}}
+</p>
+<p>
+  <a routerLink="/input">Back to Input Page</a>
+</p>

@@ -1,0 +1,30 @@
+<h2>Input Page</h2>
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <p>
+    <label>Your Name:&nbsp;
+    <input type="text" formControlName="userName"></label>
+    @if (form.get("userName")?.invalid && form.get("userName")?.touched){
+      <br>The Name is Required
+    }
+  </p>
+  <p>
+      <label><input type="radio" formControlName="mealChoice" [value]="MealChoice.CHICKEN">Chicken</label><br>
+    <label><input type="radio" formControlName="mealChoice" [value]="MealChoice.FISH">Fish</label><br>
+    <label><input type="radio" formControlName="mealChoice" [value]="MealChoice.VEGETARIAN">Vegetarian</label>
+  </p>
+  <p>
+    <label>Portion Size:
+      <select formControlName="portionSize">
+        <option [ngValue]="PortionSize.SMALL" >Small</option>
+        <option [ngValue]="PortionSize.MEDIUM">Medium</option>
+        <option [ngValue]="PortionSize.LARGE">Large</option>
+      </select>
+    </label>
+  </p>
+  <p>
+    <label><input type="checkbox" formControlName="notSpicy">Not Spicy</label>
+  </p>
+  <p>
+    <button type="submit" [disabled]="form.invalid" >Submit</button>
+  </p>
+</form>
