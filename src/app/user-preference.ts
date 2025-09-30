@@ -2,10 +2,10 @@ import {MealChoice} from './meal-choice';
 import {PortionSize} from './portion-size';
 
 export class UserPreference {
-  userName: String = "";
-  mealChoice: MealChoice = MealChoice.FISH;
-  notSpicy: boolean = false;
-  portionSize: PortionSize = PortionSize.MEDIUM;
+  userName: String;
+  mealChoice: MealChoice;
+  notSpicy: boolean;
+  portionSize: PortionSize;
 
   constructor(
     userName: string = "",
