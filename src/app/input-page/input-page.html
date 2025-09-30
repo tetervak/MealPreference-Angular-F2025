@@ -4,7 +4,7 @@
     <label>Your Name:&nbsp;
     <input type="text" formControlName="userName"></label>
     @if (form.get("userName")?.invalid && form.get("userName")?.touched){
-      <br>The Name is Required
+      <br><span class="error">The Name is Required</span>
     }
   </p>
   <p>
