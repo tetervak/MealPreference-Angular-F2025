@@ -1,3 +1,9 @@
-h3{
-  color: cadetblue;
+mat-toolbar{
+  background: aliceblue;
+}
+
+mat-icon{
+  margin-left: 0.5em;
+  margin-right: 0.5em;
+  color: darkred;
 }
