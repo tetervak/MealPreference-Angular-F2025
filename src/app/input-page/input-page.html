@@ -1,30 +1,35 @@
 <h2>Input Page</h2>
 <form [formGroup]="form" (ngSubmit)="onSubmit()">
   <p>
-    <label>Your Name:&nbsp;
-    <input type="text" formControlName="userName"></label>
-    @if (form.get("userName")?.invalid && form.get("userName")?.touched){
-      <br><span class="error">The Name is Required</span>
-    }
+    <mat-form-field>
+      <mat-label>Your Name</mat-label>
+        <input matInput formControlName="userName">
+      @if (form.get("userName")?.invalid && form.get("userName")?.touched){
+        <mat-error>The Name is Required</mat-error>
+      }
+    </mat-form-field>
   </p>
   <p>
-      <label><input type="radio" formControlName="mealChoice" [value]="MealChoice.CHICKEN">Chicken</label><br>
-    <label><input type="radio" formControlName="mealChoice" [value]="MealChoice.FISH">Fish</label><br>
-    <label><input type="radio" formControlName="mealChoice" [value]="MealChoice.VEGETARIAN">Vegetarian</label>
+    <mat-radio-group formControlName="mealChoice" aria-label="Meal Choice">
+      <mat-radio-button [value]="MealChoice.CHICKEN">Chicken</mat-radio-button><br>
+      <mat-radio-button [value]="MealChoice.FISH">Fish</mat-radio-button><br>
+      <mat-radio-button [value]="MealChoice.VEGETARIAN">Vegetarian</mat-radio-button>
+    </mat-radio-group>
   </p>
   <p>
-    <label>Portion Size:
-      <select formControlName="portionSize">
-        <option [ngValue]="PortionSize.SMALL" >Small</option>
-        <option [ngValue]="PortionSize.MEDIUM">Medium</option>
-        <option [ngValue]="PortionSize.LARGE">Large</option>
-      </select>
-    </label>
+    <mat-form-field>
+      <mat-label>Portion Size</mat-label>
+      <mat-select formControlName="portionSize">
+        <mat-option [value]="PortionSize.SMALL" >Small</mat-option>
+        <mat-option [value]="PortionSize.MEDIUM">Medium</mat-option>
+        <mat-option [value]="PortionSize.LARGE">Large</mat-option>
+      </mat-select>
+    </mat-form-field>
   </p>
   <p>
-    <label><input type="checkbox" formControlName="notSpicy">Not Spicy</label>
+    <mat-checkbox formControlName="notSpicy">Not Spicy</mat-checkbox>
   </p>
   <p>
-    <button type="submit" [disabled]="form.invalid" >Submit</button>
+    <button type="submit" matButton="filled" [disabled]="form.invalid" >Submit</button>
   </p>
 </form>

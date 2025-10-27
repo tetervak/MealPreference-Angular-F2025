@@ -5,11 +5,23 @@ import {MealChoice} from '../meal-choice';
 import {PortionSize} from '../portion-size';
 import {UserPreference} from '../user-preference';
 import {Router} from '@angular/router';
+import {MatButtonModule} from '@angular/material/button';
+import {MatCheckboxModule} from '@angular/material/checkbox';
+import {MatRadioModule} from '@angular/material/radio';
+import {MatFormFieldModule} from '@angular/material/form-field';
+import {MatSelectModule} from '@angular/material/select';
+import {MatInputModule} from '@angular/material/input';
 
 @Component({
   selector: 'app-input-page',
   imports: [
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    MatButtonModule,
+    MatCheckboxModule,
+    MatRadioModule,
+    MatFormFieldModule,
+    MatSelectModule,
+    MatInputModule
   ],
   templateUrl: './input-page.html',
   styleUrl: './input-page.css'
